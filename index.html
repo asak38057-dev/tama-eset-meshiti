@@ -219,7 +219,8 @@ function boot(){const C=window.FIREBASE,no=x=>{$('rmsg').textContent=x};if(!C?.a
  firebase.initializeApp(C);DB=firebase.firestore();const A=firebase.auth();$('login').hidden=false;
  const late=setTimeout(()=>no('Есепке әзірге қосыла алмадық. Интернетті тексеріңіз.'),10000);let ready=false;
  const empty=()=>{if(ready)no(mine?'Әзірге жазба жоқ. Алғашқы квитанцияны төменде енгізіңіз.':'Есеп әлі енгізілмеген.')};
- A.onAuthStateChanged(u=>{mine=!!u&&(u.email||'').toLowerCase()==String(window.ADMIN).toLowerCase();$('form').hidden=!mine;$('login').textContent=u?'Шығу':'Есеп жүргізушіге кіру';$('lmsg').textContent=u?(mine?'Есепті енгізе аласыз.':'Бұл аккаунттың есеп енгізуге рұқсаты жоқ.'):'';empty();rep()});
+ const hash=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ A.onAuthStateChanged(async u=>{mine=!!u&&await hash((u.email||'').toLowerCase())==window.ADMIN;$('form').hidden=!mine;$('login').textContent=u?'Шығу':'Есеп жүргізушіге кіру';$('lmsg').textContent=u?(mine?'Есепті енгізе аласыз.':'Бұл аккаунттың есеп енгізуге рұқсаты жоқ.'):'';empty();rep()});
  $('login').onclick=()=>A.currentUser?A.signOut():A.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>{$('lmsg').textContent='Кіру аяқталмады. Қайта басып көріңіз.'});
  DB.collection('ledger').orderBy('date','desc').limit(1000).onSnapshot(q=>{clearTimeout(late);ready=true;const ok=x=>/^\d{4}-\d\d-\d\d$/.test(x),all=q.docs.map(x=>({...x.data(),id:x.id})).filter(x=>x.sum>0&&ok(x.date)),by=(a,b)=>b.date.localeCompare(a.date)||b.at-a.at;B=all.filter(x=>x.kind=='bill').sort(by);L=[...all.filter(x=>x.kind!='bill'),...B.filter(x=>ok(x.paid)).map(x=>({...x,kind:'out',date:x.paid,bill:1,note:'квитанция, '+mon(x.date)}))].sort(by);empty();draw();rep()},()=>{clearTimeout(late);no('Есеп ашылмады. Бетті қайта ашып көріңіз.')})}
 cats();blank();boot();
