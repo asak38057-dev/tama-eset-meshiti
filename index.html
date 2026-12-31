@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><title>Тама Есет Батыр мешіті</title><meta name="description" content="Мешітке садақа, зекет, пітір беру және ашық есеп"><meta name="theme-color" content="#0a4a2f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06241a);--ink:light-dark(#0c2b1f,#eef7f0);--soft:light-dark(#4b6458,#a9c7b7);--tint:light-dark(#e6f2ea,#0d3a2a);--line:light-dark(#bcd8c7,#24573f);--main:light-dark(#0b5a38,#e3b95a);--on:light-dark(#ffffff,#06241a);--clay:light-dark(#9a6a10,#f0cd7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.08}h2{font-size:22px;line-height:1.2}
+small,.soft{color:var(--soft);font-size:14px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+[hidden]{display:none!important}.go{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--main);color:var(--on);font-weight:700;font-size:18px;text-align:center;text-decoration:none;padding:13px}
+.ghost{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;padding:8px 14px}
+input[type=text],input[type=url],input[type=number]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.app{max-width:1080px;margin:auto;display:grid;padding-bottom:84px}
+.hero{background:#0a4a2f;color:#fff;position:relative;overflow:hidden}
+.logo{display:block;width:min(74vw,300px);height:auto;margin:18px auto 22px}
+.cap{padding:20px 20px 0}.cap p{font-weight:500}
+main{padding:24px 20px}
+section[hidden]{display:none}section{display:grid;gap:22px}
+@media(min-width:820px){.app{grid-template-columns:5fr 6fr;min-height:100vh}.hero{display:flex;flex-direction:column;justify-content:space-between}.hero{justify-content:center}.logo{width:min(86%,440px)}main{padding:32px}}
+</style>
+<div class="app">
+<header class="hero"><div class="cap"><h1 id="mname"></h1><p id="mcity"></p></div>
+<img class="logo" src="logo.webp" width="800" height="778" alt="Тама Есет Батыр мешітінің логотипі"></header>
+<main>
+<style>
+.bar{height:14px;border-radius:7px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;background:var(--clay);border-radius:7px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.row b{font-size:18px;white-space:nowrap}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;margin-bottom:10px;padding:0}
+#home [data-k=goal]{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts button{min-height:50px;border:1px solid var(--line);border-radius:12px;background:none;padding:8px 6px;line-height:1.2}
+.opts button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on);font-weight:700}
+.stackd{display:grid;gap:10px}
+label.chk{display:flex;gap:12px;align-items:center;min-height:44px}label.chk input{width:22px;height:22px;accent-color:var(--main)}
+</style>
+<section id="home">
+<div class="stackd"><h2 id="pname"></h2><div class="bar" id="pbox"><i id="pbar"></i></div><div class="row" id="prow"><span id="pnow"></span><span class="soft" id="pleft"></span></div><small id="note"></small></div>
+<div id="due" class="stackd panel" hidden><h2>Төлейтін квитанциялар</h2><div class="list" id="duelist"></div></div>
+<fieldset><legend>Не бересіз?</legend><div class="opts three" data-k="type"></div><p id="tnote" class="soft" style="margin-top:10px"></p></fieldset>
+<fieldset id="s-goal"><legend>Не үшін бересіз?</legend><div class="opts" data-k="goal"></div></fieldset>
+<fieldset class="stackd" id="s-people"><legend>Неше адамға?</legend><input id="people" type="number" inputmode="numeric" min="1" max="100" aria-label="Адам саны"><a href="https://www.muftyat.kz/kk/" target="_blank" rel="noopener" style="color:var(--main)">Мөлшерін muftyat.kz сайтынан тексеру</a></fieldset>
+<fieldset class="stackd" id="s-sum"><legend>Қанша?</legend><label id="s-wealth">Зекет салынатын дүниеңіз, теңге<input id="wealth" type="number" inputmode="numeric" min="0" placeholder="Жазсаңыз, 2,5 пайызын есептейді"></label><div class="opts four" data-k="sum"></div><input id="own" type="number" inputmode="numeric" min="50" max="100000000" placeholder="Басқа сома, теңге" aria-label="Басқа сома, теңге"><p id="impact"></p></fieldset>
+<fieldset id="s-freq"><legend>Қаншалықты жиі?</legend><div class="opts" data-k="freq"></div></fieldset>
+<fieldset class="stackd"><legend>Кімнің атынан?</legend><div class="opts" data-k="who"></div><input id="name" type="text" maxlength="60" placeholder="Есімі" aria-label="Есімі"><label class="chk" id="s-anon"><input id="anon" type="checkbox">Есімім мешітке көрсетілмесін</label></fieldset>
+<div class="stackd"><p id="how"></p><button class="ghost" id="copy">Kaspi нөмірін көшіру</button><p id="cmsg" role="status"></p><button class="go" id="give"></button><a class="go" id="pay" href="#home" target="_blank" rel="noopener"></a></div>
+</section>
+<style>
+.list{display:grid}.list>div{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:7px}.list .bar{height:9px}.out .bar i{background:var(--main)}
+.big{font-size:44px;line-height:1.05;font-weight:700}.panel{background:var(--tint);margin:0 -20px;padding:20px}
+</style>
+<style>
+.steps{display:grid;gap:12px;margin:14px 0}.steps div{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.steps b{white-space:nowrap}
+@media(max-width:819px){.app:has(#home[hidden]) .hero{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:14px 20px;gap:14px}.app:has(#home[hidden]) .logo{width:96px;margin:0;grid-area:1/1}.app:has(#home[hidden]) .cap{padding:0;grid-area:1/2}.app:has(#home[hidden]) h1{font-size:23px}}.juz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.juz button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:700;padding:2px;font-size:17px;line-height:1.15}.juz small{display:block;font-size:13px;font-weight:400;color:inherit}
+.juz .o{background:var(--tint);border-color:var(--tint)}.juz .t{border:2px solid var(--clay);color:var(--clay)}.juz .d{background:var(--main);border-color:var(--main);color:var(--on)}
+.team button{width:100%;text-align:start;border:0;background:none;padding:0;display:grid;gap:7px;min-height:44px}.team .me .bar i{background:var(--main)}
+.garden{margin:0 -20px;background:#8fd6dc}.garden svg{display:block;width:100%}.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.badges div{border:1px dashed var(--line);border-radius:12px;padding:12px;color:var(--soft)}.badges .on{border:1px solid var(--main);background:var(--tint);color:var(--ink)}.badges b{display:block}
+</style>
+<section id="race" hidden>
+<div class="panel"><h2>Умра жарысына дайындық</h2><p>Умра жарысы демеуші табылған соң ашылады. Тапсырмаларды қазірден орындап, үйрене беріңіз.</p><div class="steps" id="umra"></div><p id="ticket" style="font-weight:700"></p><small>Қатысу тегін болады, садақа беру шарт емес. Әзірге жүлде жарияланған жоқ.</small></div>
+<div><h2>Жамағаттар жарысы</h2><p class="soft">Осы аптада садақа берген адам саны есептеледі. 200 ₸ те, 5000 ₸ де бірдей бір дауыс. Өз тобыңызды таңдаңыз.</p><div class="list team" id="teams"></div><small>Әзірге тек осы телефондағы белгі саналады. Ортақ санақ кейін қосылады.</small></div>
+<button class="ghost" id="invite">Досыма шақыру мәтінін көшіру</button><p id="imsg" role="status"></p>
+</section>
+<section id="khatm" hidden>
+<div class="stackd"><h2>Ортақ хатым</h2><div class="bar"><i id="kbar"></i></div><p id="know"></p><small>Бос параны бір рет басып алыңыз, оқып болған соң тағы басыңыз. Үшінші рет бассаңыз, пара босайды. Әзірге тек сіздің белгіңіз көрінеді.</small></div>
+<div class="juz" id="juz"></div></section>
+<style>
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#form label{display:grid;gap:5px;font-size:15px}
+select,input[type=date]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px}
+.in b{color:var(--main)}.neg b{color:var(--clay)}
+</style>
+<section id="report" hidden>
+<div class="stackd" id="noreport"><h2>Мешіт есебі</h2><p id="rmsg" role="status">Есеп жүктеліп жатыр…</p></div>
+<div class="panel" id="rtop" hidden><h2>Мешітте қалған қаражат</h2><p class="big" id="left"></p><p id="flow"></p><p id="almsleft" style="margin-top:10px"></p></div>
+<form class="stackd" id="form" hidden><h2 id="ftitle">Жазба қосу</h2><div class="opts three" id="rkind"><button type="button" data-kind="bill">Квитанция</button><button type="button" data-kind="out">Жұмсалды</button><button type="button" data-kind="in">Түсті</button></div>
+<div class="pair"><label>Не үшін<select id="r-cat"></select></label><label>Сома, теңге<input id="r-sum" type="number" inputmode="numeric" min="1" max="1000000000"></label></div>
+<div class="pair"><label><span id="dlab">Күні</span><input id="r-date" type="date"></label><label>Ескертпе<input id="r-note" type="text" maxlength="100" placeholder="Міндетті емес"></label></div>
+<small>Бұл форманы тек сіз көресіз, ал жазбаларды бәрі көреді. Садақа берушінің атын жазбаңыз.</small><p id="fmsg" role="status"></p><button class="go" id="r-save">Есепке жазу</button><button class="ghost" type="button" id="r-cancel" hidden>Өзгертпеу</button></form>
+<div class="stackd" id="bbox" hidden><h2>Квитанциялар</h2><div class="list" id="bills"></div></div>
+<div class="stackd" id="rbody" hidden><label>Кезең<select id="r-month"></select></label>
+<div><h2>Түскені</h2><div class="list" id="inc"></div></div><div class="out"><h2>Жұмсалғаны</h2><div class="list" id="exp"></div></div>
+<button class="ghost" id="rcopy">Есепті WhatsApp-қа көшіру</button><p id="cpmsg" role="status"></p>
+<h2>Барлық жазба</h2><div class="list" id="rows"></div></div></section>
+<section id="history" hidden><div class="stackd"><h2>Игілік бағым</h2><div class="garden" id="garden"></div><p id="streak"></p></div><div class="badges" id="badges"></div><div class="panel"><h2>Менің садақам</h2><p class="big" id="mine"></p><p id="count"></p></div><div class="list" id="gifts"></div><button class="ghost" id="login" hidden>Есеп жүргізушіге кіру</button><p id="lmsg" role="status"></p></section>
+<section id="mosque" hidden><h2>Мешіт баптаулары</h2><p class="soft">Өзгерістер тек осы телефонда сақталады.</p>
+<label>Мешіт атауы<input id="f-title" type="text" maxlength="60"></label><label>Мекенжайы<input id="f-city" type="text" maxlength="80"></label>
+<label>Жиналып жатқан мақсат<input id="f-project" type="text" maxlength="60"></label><label>Қажет сома, теңге<input id="f-target" type="number" inputmode="numeric" min="1000"></label>
+<label>Kaspi аударым нөмірі<input id="f-phone" type="text" inputmode="tel" maxlength="20" placeholder="+7 ..."></label><label>Алушының Kaspi-де көрінетін аты<input id="f-holder" type="text" maxlength="60"></label><label>Kaspi төлем сілтемесі, болса<input id="f-kaspi" type="url" placeholder="https://kaspi.kz/pay/..."></label><label>Пітір мөлшері, бір адамға, теңге<input id="f-rate" type="number" inputmode="numeric" min="0" placeholder="ҚМДБ белгілеген сома"></label><label>Пітір мөлшері қай жылдікі<input id="f-ryear" type="number" inputmode="numeric" min="2020" max="2100"></label><small>Садақа, зекет және пітір бір арнаға түседі. Мешіт жауаптысы бекіткен нөмірді ғана қойыңыз, карта нөмірін жазбаңыз.</small>
+<p id="msg" role="status"></p><button class="go" id="save">Сақтау</button><button class="ghost" id="reset">Бәрін үлгі күйіне қайтару</button></section>
+</main></div>
+<style>
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center}
+nav a{flex:1;max-width:180px;min-height:64px;display:grid;place-items:center;align-content:center;gap:3px;text-decoration:none;color:var(--soft);font-size:13px;text-align:center;line-height:1.15}nav a[aria-current]{color:var(--main);font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(440px,calc(100% - 32px));padding:24px}dialog::backdrop{background:#04252cb8}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:16px 0}dt{color:var(--soft)}dd{margin:0;text-align:right;font-weight:500;overflow-wrap:anywhere}dialog .ghost{width:100%;margin-top:10px}
+</style>
+<nav aria-label="Негізгі бөлімдер"><a href="#home"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Садақа</a><a href="#race"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 5M17 6h3c0 3-1 4-3 5M12 14v5M8 20h8"/></svg>Жарыс</a><a href="#khatm"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg>Хатым</a><a href="#report"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Есеп</a><a href="#history"><svg viewBox="0 0 24 24"><path d="M12 21v-8M12 13c-5 0-7-3-7-8 5 0 7 3 7 8zM12 15c4 0 6-2 6-6-4 0-6 2-6 6z"/></svg>Менің бағым</a></nav>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div></dialog>
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='meshit-sadaqa-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),t=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₸';
+const PAY={kaspi:'',phone:'+7 701 497 35 55',holder:'Марат К (бас имам)'}; // барлық адамға ортақ Kaspi деректері
+const O={type:[['sadaqa','Садақа'],['zakat','Зекет'],['fitr','Пітір']],goal:[['project',''],['general','Жалпы садақа'],['gas','Газ'],['water','Су'],['light','Свет'],['iftar','Ауызашар']],sum:[[200,'200 ₸'],[500,'500 ₸'],[1000,'1000 ₸'],[5000,'5000 ₸']],freq:[['once','Бір рет'],['day','Күн сайын'],['fri','Жұма сайын'],['month','Ай сайын']],who:[['self','Өз атымнан'],['parents','Ата-анам атынан'],['late','Марқұм атынан'],['other','Басқа адам атынан']]};
+const OUT=[['gas','Газ'],['water','Су'],['light','Свет'],['repair','Жөндеу'],['clean','Тазалық'],['iftar','Ауызашар'],['help','Мұқтаж жандарға (зекет, пітір)'],['other','Басқа']],INN=()=>[...O.goal.filter(o=>o[0]!='project'||S.m.project).map(o=>[o[0],label('goal',o[0])]),['zakat','Зекет'],['fitr','Пітір'],['box','Садақа жәшігі']];
+let L=[],mine=false,DB=null,edit=null,kind='bill',B=[];
+const fresh=()=>({m:{title:'Тама Есет Батыр мешіті',city:'Жібек жолы ауылы, Шамалған станциясы, Қарасай ауданы, Алматы облысы',project:'',target:'',phone:'',holder:'',kaspi:'',rate:735,ryear:2026},f:{type:'sadaqa',people:1,goal:'general',sum:500,own:'',freq:'once',who:'self',name:'',anon:false},gifts:[],x:{team:0,juz:{},days:[],quiz:false}});
+let S=fresh();try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.m&&(o.m.title=='Біздің мешіт'||'kzakat'in o.m)){o.m={kaspi:o.m.kaspi=='https://kaspi.kz/pay/test'?'':o.m.kaspi||''};if(o.f?.goal=='project')o.f.goal='general'}if(o?.m?.title=='Жаңа Шамалған мешіті')delete o.m.title;if(o?.f?.goal=='heat')o.f.goal='general';if(o)S={m:{...S.m,...o.m},f:{...S.f,...o.f},gifts:o.gifts||[],x:{...S.x,...o.x}}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const day=d=>{d=new Date(d);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const week=d=>{d=new Date(d);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)};
+if(!S.x.days.includes(day(Date.now()))){S.x.days.push(day(Date.now()));keep()}
+const unit={},teams=[['Жастар',0],['Аналар мен әжелер',0],['Аталар',0],['Ұстаздар',0]],others=[];
+const quiz=[['Құранда неше сүре бар?',['114','99','120'],0],['Ең ұзын сүре қайсы?',['Ясин','Бақара','Фатиха'],1],['Құран неше парадан тұрады?',['60','40','30'],2]];
+const mineJuz=v=>Object.values(S.x.juz).filter(j=>j==v).length;
+const streak=()=>{const w=new Set(S.gifts.map(g=>week(g.at)));let c=week(Date.now()),n=0;if(!w.has(c))c--;while(w.has(c)){n++;c--}return n};
+const badges=()=>[['Алғашқы қадам','бірінші садақа',S.gifts.length>0],['Тұрақты қолдау','қайталанатын садақа',S.gifts.some(g=>g.freq!='once'&&!g.stop)],['Жан-жақты','үш түрлі мақсатқа',new Set(S.gifts.map(g=>g.goal)).size>2],['Үзілмеген төрт апта','қатарынан төрт апта',streak()>3],['Хатымға үлес','бір пара оқу',mineJuz('d')>0],['Білімді','викторинадан өту',S.x.quiz]];
+function extra(){
+ const st=[['Ортақ хатымнан бір пара оқу',mineJuz('d')>0,'<a class="ghost" href="#khatm" style="color:inherit;text-decoration:none">Оқу</a>'],['Викторинаға дұрыс жауап беру',S.x.quiz,'<button class="ghost" id="qz">Бастау</button>'],['Айына жеті күн кіру',monthDays()>6,'<b>'+Math.min(7,monthDays())+' / 7</b>']];
+ $('umra').innerHTML=st.map(q=>`<div><span>${q[0]}</span>${q[1]?'<b>Орындалды</b>':q[2]}</div>`).join('');const n=st.filter(q=>q[1]).length;$('ticket').textContent=n==3?'Үш тапсырма да орындалды!':(3-n)+' тапсырма қалды';if($('qz'))$('qz').onclick=()=>ask(0);
+ const me=S.gifts.some(g=>week(g.at)==week(Date.now())),tt=teams.map((q,i)=>[q[0],q[1]+(me&&S.x.team==i?1:0),i]).sort((a,b)=>b[1]-a[1]);
+ $('teams').innerHTML=tt.map((q,i)=>`<div class="${S.x.team==q[2]?'me':''}"><button data-t="${q[2]}" aria-pressed="${S.x.team==q[2]}"><span class="row"><span>${i+1}. ${q[0]}${S.x.team==q[2]?' <strong>(сіздің топ)</strong>':''}</span><b>${q[1]} адам</b></span><span class="bar" style="display:block"><i style="width:${q[1]/(tt[0][1]||1)*100}%"></i></span></button></div>`).join('');
+ const done=others.length+mineJuz('d');$('kbar').style.width=done/30*100+'%';$('know').textContent='30 параның '+done+'-і оқылды'+(mineJuz('t')?', сіз '+mineJuz('t')+' пара алдыңыз':'');
+ $('juz').innerHTML=Array.from({length:30},(_,i)=>{const n=i+1,o=others.includes(n),j=S.x.juz[n];return `<button data-j="${n}" class="${o?'o':j||''}" ${o?'disabled':''}>${n}<small>${o||j=='d'?'оқылды':j?'менде':'бос'}</small></button>`}).join('');
+ const c=Math.min(18,S.gifts.length);let g='';for(let i=0;i<c;i++){const x=34+(i%6)*66+(i>5&&i<12?20:0),y=172-Math.floor(i/6)*34;g=`<g transform="translate(${x} ${y})"><path d="M-3 0h6v-26h-6z" fill="#9a5a2c"/><circle cy="-36" r="19" fill="#00808a"/><circle cx="-6" cy="-41" r="9" fill="#4fc4c4"/><circle cx="8" cy="-30" r="3.500" fill="#ff9d6b"/><circle cx="-7" cy="-29" r="3.500" fill="#ff9d6b"/></g>`+g}
+ $('garden').innerHTML=`<svg viewBox="0 0 400 190" role="img" aria-label="Бақта ${c} ағаш"><circle cx="350" cy="36" r="20" fill="#fff6e0"/><path d="M0 110q100-34 200-8t200-10v98H0z" fill="#e7b98a"/><path d="M0 152q120-20 220-4t180-6v48H0z" fill="#c98d5c"/>${g||'<path d="M200 160v-22m0 8q-14 0-16-14 14 0 16 14zm0-4q12-1 14-13-13 1-14 13z" stroke="#00626f" stroke-width="3" fill="#16a5ad"/>'}</svg>`;
+ const k=streak();$('streak').textContent=S.gifts.length?(k?k+' апта қатарынан садақа бердіңіз. ':'')+'Әр садақа бір ағаш өсіреді, сомасы маңызды емес.':'Алғашқы садақаңыз осы көшетті ағашқа айналдырады.';
+ $('badges').innerHTML=badges().map(q=>`<div class="${q[2]?'on':''}"><b>${q[0]}</b>${q[2]?'алынды':q[1]}</div>`).join('');
+}
+function monthDays(){const d=new Date();return S.x.days.filter(q=>q.startsWith(d.getFullYear()+'-'+(d.getMonth()+1)+'-')).length}
+function ask(i){const q=quiz[i];$('dt').textContent=q?q[0]:'Барлығы дұрыс!';if(!q){S.x.quiz=true;keep();draw();$('db').innerHTML='<p style="margin:12px 0 18px">Викторина тапсырмасы орындалды.</p><button class="go" id="fin">Жарайды</button>';$('fin').onclick=()=>$('dlg').close();return}
+ $('db').innerHTML='<div class="stackd" style="margin-top:16px">'+q[1].map((o,n)=>`<button class="ghost" data-a="${n}">${o}</button>`).join('')+'</div><p id="qm" role="status" style="margin-top:12px"></p>';$('db').firstChild.onclick=e=>{const a=e.target.dataset.a;if(a===undefined)return;+a==q[2]?ask(i+1):$('qm').textContent='Қайта ойланып көріңіз.'};if(!$('dlg').open)$('dlg').showModal()}
+const label=(k,v)=>k=='goal'&&v=='project'?S.m.project:(O[k].find(o=>o[0]==v)||['',''])[1];
+const total=k=>L.filter(q=>q.kind=='in'&&q.cat==k).reduce((a,q)=>a+q.sum,0);
+const byHead=()=>S.f.type=='fitr'&&S.m.rate>0,amount=()=>byHead()?Math.floor(S.f.people)*S.m.rate:S.f.own!==''?Math.floor(+S.f.own):S.f.type=='sadaqa'?S.f.sum:0,ok=n=>n>=50&&n<=1e8;
+const link=()=>S.m.kaspi||PAY.kaspi,phone=()=>S.m.phone||PAY.phone,holder=()=>S.m.phone?S.m.holder:PAY.holder,live=()=>!!(link()||phone());
+const what=()=>S.f.type=='sadaqa'?label('goal',S.f.goal):label('type',S.f.type);
+const date=d=>{d=new Date(d);return d.getDate()+' '+['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'][d.getMonth()]+' '+d.getFullYear()};
+const bars=(a)=>{const x=Math.max(1,...a.map(r=>r[1]));return a.map(r=>`<div><div class="row"><span>${esc(r[0])}</span><b>${t(r[1])}</b></div><div class="bar"><i style="width:${r[1]/x*100}%"></i></div></div>`).join('')};
+function draw(){
+ $('mname').textContent=S.m.title;$('mcity').textContent=S.m.city;$('pname').textContent=S.m.project||'Садақа беру';$('pbox').hidden=$('prow').hidden=!S.m.project;
+ const now=total('project');$('pbar').style.width=Math.min(100,now/S.m.target*100)+'%';$('pnow').textContent=t(now)+' жиналды';$('pleft').textContent=now>=S.m.target?'Мақсат орындалды':'тағы '+t(S.m.target-now)+' керек';
+ document.querySelectorAll('.opts[data-k]').forEach(e=>{const k=e.dataset.k;e.innerHTML=O[k].filter(o=>o[0]!='project'||S.m.project).map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${S.f[k]==o[0]&&!(k=='sum'&&S.f.own!=='')}">${esc(label(k,o[0]))}</button>`).join('')});
+ const y=S.f.type,sd=y=='sadaqa',real=live();$('name').hidden=S.f.who=='self';$('s-goal').hidden=$('s-freq').hidden=!sd;document.querySelector('[data-k=sum]').hidden=!sd;$('s-people').hidden=!byHead();$('s-sum').hidden=byHead();$('s-wealth').hidden=y!='zakat';$('s-anon').hidden=real;
+ $('tnote').textContent=sd?'Мешіттің қажетіне немесе ортақ игілікке беріледі.':y=='zakat'?'Зекет мұқтаж жандарға тиесілі. Нисабын имамнан нақтылаңыз.':'Рамазанда, айт намазына дейін мұқтаж жандарға беріледі.'+(S.m.rate>0?' ҚМДБ белгілеген '+S.m.ryear+' жылғы мөлшері: '+t(S.m.rate)+'.'+(S.m.ryear<new Date().getFullYear()?' Биылғы мөлшері жарияланса, өзгертіңіз.':''):' Мөлшерін мешіттен сұраңыз.');
+ $('note').textContent=real?'Төлем Kaspi-де жүреді. Аудармас бұрын алушының атын тексеріңіз.':'Сынақ нұсқа: Kaspi деректері қосылмаған, нақты ақша жіберілмейді.';
+ btn();extra();
+ $('mine').textContent=t(S.gifts.reduce((a,g)=>a+g.sum,0));$('count').textContent=S.gifts.length?S.gifts.length+' рет белгіленді':'Әзірге жазба жоқ';
+ $('gifts').innerHTML=S.gifts.map((g,n)=>`<div><div class="row"><span><strong>${esc(g.goalName)}</strong><br><small>${date(g.at)}, ${esc(g.from)}${g.freq=='once'?'':', '+(g.stop?'тоқтатылды':esc(label('freq',g.freq).toLowerCase()))}${g.demo?', үлгі':', Kaspi-ден тексеріңіз'}</small></span><b>${t(g.sum)}</b></div><div class="row" style="justify-content:flex-start">${g.freq!='once'&&!g.stop?`<button class="ghost" data-stop="${n}">Тұрақтыны тоқтату</button>`:''}<button class="ghost" data-del="${n}">Жазбаны өшіру</button></div></div>`).join('')||'<div><p>Алғашқы садақаңыз осы жерде көрінеді.</p><a class="go" href="#home">Садақа беру</a></div>';
+}
+function btn(){const n=amount(),u=unit[S.f.goal];$('impact').textContent=!ok(n)||S.f.type!='sadaqa'?'':!u?'':n>=u[1]?'Бұл шамамен '+Math.floor(n/u[1])+' '+u[0]+'.':'Осындай '+Math.ceil(u[1]/n)+' садақа жиналса, 1 '+u[0]+' болады.';$('give').textContent=ok(n)?t(n)+' беру':'Соманы енгізіңіз';$('give').disabled=!ok(n);$('give').style.opacity=$('pay').style.opacity=ok(n)?1:.55;const k=link(),h=phone(),l=live();$('give').hidden=l;$('pay').hidden=!l;$('copy').hidden=!!k||!h;$('pay').href=k||'https://kaspi.kz/';$('pay').textContent=!ok(n)?'Соманы енгізіңіз':k?'Kaspi-де '+t(n)+' төлеу':'Kaspi-ді ашу, '+t(n);
+ $('how').textContent=!l||!ok(n)?'':k?'Kaspi ашылғанда '+t(n)+' деп енгізіңіз, хабарлама жолы болса «'+what()+'» деп жазыңыз.':'Kaspi-де телефон нөмірі бойынша аударым жасаңыз: '+h+(holder()?', алушы '+holder():'')+'. Сома '+t(n)+', хабарламасы «'+what()+'».'}
+const fill=()=>{$('own').value=S.f.own;$('people').value=S.f.people;$('name').value=S.f.name;$('anon').checked=S.f.anon;for(const k in S.m)$('f-'+k).value=S.m[k]};
+document.querySelectorAll('.opts[data-k]').forEach(e=>e.onclick=x=>{const b=x.target.closest('button');if(!b)return;const k=e.dataset.k,v=b.dataset.v;S.f[k]=k=='sum'?+v:v;if(k=='sum'||k=='type'){S.f.own='';$('own').value=$('wealth').value=''}keep();draw();e.querySelector(`[data-v="${v}"]`).focus()});
+$('own').oninput=e=>{S.f.own=e.target.value;keep();document.querySelectorAll('[data-k=sum] button').forEach(b=>b.setAttribute('aria-pressed',S.f.own===''&&+b.dataset.v==S.f.sum));btn()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(phone());$('cmsg').textContent='Нөмір көшірілді.'}catch{$('cmsg').textContent=phone()}};
+$('people').oninput=e=>{S.f.people=+e.target.value;keep();btn()};$('wealth').oninput=e=>{S.f.own=e.target.value?String(Math.ceil(e.target.value*.025)):'';$('own').value=S.f.own;keep();btn()};
+$('name').oninput=e=>{S.f.name=e.target.value;keep()};$('anon').onchange=e=>{S.f.anon=e.target.checked;keep()};
+const from=()=>S.f.who=='self'?'Өз атымнан':label('who',S.f.who)+(S.f.name.trim()?': '+S.f.name.trim():'');
+$('pay').onclick=e=>{if(!ok(amount())){e.preventDefault();return}$('dt').textContent='Kaspi-де төлем өтті ме?';$('db').innerHTML=`<dl><dt>Түрі</dt><dd>${esc(what())}</dd><dt>Сома</dt><dd>${t(amount())}</dd></dl><button class="go" id="yes">Иә, төледім</button><button class="ghost" id="no">Жоқ, төлемедім</button>`;$('yes').onclick=done;$('no').onclick=()=>$('dlg').close();setTimeout(()=>$('dlg').showModal())};
+$('give').onclick=()=>{const f=S.f;$('dt').textContent='Тексеріп алыңыз';
+ $('db').innerHTML=`<dl><dt>Мешіт</dt><dd>${esc(S.m.title)}</dd><dt>Түрі</dt><dd>${esc(what())}</dd><dt>Сома</dt><dd>${t(amount())}</dd><dt>Жиілігі</dt><dd>${f.type=='sadaqa'?label('freq',f.freq):'Бір рет'}</dd><dt>Кімнен</dt><dd>${esc(from())}</dd><dt>Есім</dt><dd>${f.anon?'Жасырын':'Көрінеді'}</dd></dl><button class="go" id="yes">Үлгі төлемді растау</button><button class="ghost" id="no">Өзгерту</button>`;
+ $('no').onclick=()=>$('dlg').close();$('yes').onclick=()=>setTimeout(done);$('dlg').showModal()};
+function done(){const had=badges().filter(q=>q[2]).map(q=>q[0]),f=S.f,g={at:Date.now(),goal:f.type=='sadaqa'?f.goal:f.type,goalName:what(),sum:amount(),freq:f.type=='sadaqa'?f.freq:'once',from:from(),anon:f.anon,demo:!live()};S.gifts.unshift(g);keep();draw();
+ $('dt').textContent='Алла қабыл етсін';
+ $('db').innerHTML=`<p style="margin:12px 0 18px">${g.demo?`Үлгі ретінде ${t(g.sum)} жазылды. Нақты ақша жіберілген жоқ.`:`${t(g.sum)} тарихқа белгіленді. Чегі Kaspi-де сақталады.`}${g.freq=='once'?'':' Бұл нұсқа ақшаны өздігінен шегермейді.'}</p><p style="margin-bottom:18px"><strong>Бағыңызға бір ағаш қосылды.</strong>${badges().filter(q=>q[2]&&!had.includes(q[0])).map(q=>' Жаңа марапат: '+q[0]+'.').join('')}</p><button class="go" id="fin">Жарайды</button>`;$('fin').onclick=()=>$('dlg').close()}
+$('gifts').onclick=e=>{const d=e.target.dataset;if(d.stop)S.gifts[d.stop].stop=true;else if(d.del)S.gifts.splice(d.del,1);else return;keep();draw()};
+$('teams').onclick=e=>{const b=e.target.closest('button');if(b){S.x.team=+b.dataset.t;keep();draw()}};
+$('juz').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const n=b.dataset.j,j=S.x.juz[n];if(!j)S.x.juz[n]='t';else if(j=='t')S.x.juz[n]='d';else delete S.x.juz[n];keep();draw();document.querySelector(`[data-j="${n}"]`).focus()};
+$('invite').onclick=async()=>{const m='Ассалаумағалейкум! «'+S.m.title+'» жамағатымен бірге хатым оқып, аз да болса тұрақты садақа беріп жүрміз. Сен де қосыл!';try{await navigator.clipboard.writeText(m);$('imsg').textContent='Көшірілді. WhatsApp-қа қойып жіберіңіз.'}catch{$('imsg').textContent=m}};
+const say=s=>$('msg').textContent=s;
+$('save').onclick=()=>{const m={};for(const k in S.m)m[k]=$('f-'+k).value.trim();m.target=+m.target;m.rate=m.rate?+m.rate:'';m.ryear=+m.ryear||new Date().getFullYear();m.target=m.target||'';
+ if(!m.project&&S.f.goal=='project')S.f.goal='general';if(!m.title)return say('Мешіт атауын жазыңыз.');if(!m.project!=!m.target||(m.target&&m.target<1000))return say('Мақсат пен қажет соманы (кемінде 1000 ₸) бірге толтырыңыз.');
+ if(m.phone){const d=m.phone.replace(/\D/g,'');if(!/^[78]7\d{9}$/.test(d))return say('Телефон нөмірін +7 7XX XXX XX XX түрінде жазыңыз.');if(!m.holder)return say('Алушының Kaspi-де көрінетін атын жазыңыз.')}
+ for(const k of['kaspi'])if(m[k]){let u;try{u=new URL(m[k])}catch{}if(!u||u.protocol!='https:'||!/(^|\.)kaspi\.kz$/.test(u.hostname))return say('Сілтеме https://kaspi.kz адресінен басталуы керек.');m[k]=u.href}
+ S.m=m;keep();draw();say('Сақталды.')};
+$('reset').onclick=()=>{$('dt').textContent='Бәрі өшірілсін бе?';$('db').innerHTML='<p style="margin:12px 0 18px">Тарих пен баптаулар үлгі күйіне қайтады.</p><button class="go" id="yes">Иә, қайтару</button><button class="ghost" id="no">Жоқ</button>';$('yes').onclick=()=>{S=fresh();keep();fill();draw();$('dlg').close();say('Үлгі күйіне қайтарылды.')};$('no').onclick=()=>$('dlg').close();$('dlg').showModal()};
+const route=()=>{const h=['home','race','khatm','report','history'].includes(location.hash.slice(1))?location.hash.slice(1):'home';document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=h);scrollTo(0,0);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const add=(k,f)=>L.filter(q=>q.kind==k&&f(q)).reduce((a,q)=>a+q.sum,0),alm=q=>['zakat','fitr','help'].includes(q.cat),nm=q=>((q.kind=='in'?INN():OUT).find(o=>o[0]==q.cat)||['','Басқа'])[1];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const mon=m=>m&&['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'][m.slice(5,7)-1]+' '+m.slice(0,4);
+const groups=(k,m)=>{const g={};L.filter(q=>q.kind==k&&(m=='all'||q.date.startsWith(m))).forEach(q=>g[nm(q)]=(g[nm(q)]||0)+q.sum);return Object.entries(g).sort((a,b)=>b[1]-a[1])};
+const sumOf=a=>a.reduce((x,q)=>x+q[1],0);
+const dues=()=>{const f={};return B.filter(q=>!q.paid).reverse().map(q=>{f[q.cat]??=Math.max(0,add('in',x=>x.cat==q.cat)-add('out',x=>x.cat==q.cat));const got=Math.min(q.sum,f[q.cat]);f[q.cat]-=got;return{...q,got}})};
+const due=q=>`<div class="row"><span><strong>${esc(nm(q))}</strong> <small>${esc(mon(q.date))}</small></span><b>${t(q.sum)}</b></div><div class="bar"><i style="width:${q.got/q.sum*100}%"></i></div><small>${q.got>=q.sum?'Толық жиналды':t(q.got)+' жиналды, тағы '+t(q.sum-q.got)+' керек'}</small>`;
+function rep(){const D=dues();$('due').hidden=!D.length;$('duelist').innerHTML=D.map(q=>`<div>${due(q)}${['gas','water','light'].includes(q.cat)&&q.got<q.sum?`<button class="ghost" data-give="${esc(q.cat)}">Осыған садақа беру</button>`:''}</div>`).join('');
+ $('bbox').hidden=!B.length;$('bills').innerHTML=B.map(q=>{const d=D.find(x=>x.id==q.id);return `<div>${d?due(d):`<div class="row"><span><strong>${esc(nm(q))}</strong> <small>${esc(mon(q.date))}, төленді ${esc(String(q.paid).split('-').reverse().join('.'))}</small></span><b>${t(q.sum)}</b></div>`}${mine?`<div class="row" style="justify-content:flex-start"><button class="ghost" data-pd="${esc(q.id)}">${q.paid?'Төленбеді':'Төленді'}</button><button class="ghost" data-ed="${esc(q.id)}">Түзету</button><button class="ghost" data-rm="${esc(q.id)}">Өшіру</button></div>`:''}</div>`}).join('');
+ const has=L.length>0;$('noreport').hidden=has||B.length>0;$('rtop').hidden=$('rbody').hidden=!has;if(!has)return;
+ const n=q=>!alm(q),i=add('in',n),e=add('out',n),ai=add('in',alm),ae=add('out',alm);
+ $('left').textContent=t(i-e);$('flow').textContent=t(i)+' түсті, '+t(e)+' жұмсалды';$('almsleft').hidden=!ai&&!ae;$('almsleft').textContent='Зекет пен пітір бөлек: '+t(ai-ae)+' қалды ('+t(ai)+' түсті, '+t(ae)+' таратылды)';
+ const ms=[...new Set(L.map(q=>q.date.slice(0,7)))].sort().reverse(),was=$('r-month').value||'all';$('r-month').innerHTML='<option value="all">Барлық уақыт</option>'+ms.map(m=>`<option value="${esc(m)}">${esc(mon(m))}</option>`).join('');$('r-month').value=ms.includes(was)?was:'all';part()}
+function part(){const m=$('r-month').value,a=groups('in',m),b=groups('out',m);$('inc').innerHTML=a.length?bars(a):'<p>Жазба жоқ</p>';$('exp').innerHTML=b.length?bars(b):'<p>Жазба жоқ</p>';
+ $('rows').innerHTML=L.filter(q=>m=='all'||q.date.startsWith(m)).map(q=>`<div class="${q.kind=='in'?'in':'neg'}"><div class="row"><span><strong>${esc(nm(q))}</strong><br><small>${esc(q.date.split('-').reverse().join('.'))}${q.note?', '+esc(q.note):''}</small></span><b>${q.kind=='in'?'+':'−'}${t(q.sum)}</b></div>${mine&&!q.bill?`<div class="row" style="justify-content:flex-start"><button class="ghost" data-ed="${esc(q.id)}">Түзету</button><button class="ghost" data-rm="${esc(q.id)}">Өшіру</button></div>`:''}</div>`).join('')}
+function cats(v){document.querySelectorAll('#rkind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind==kind));$('r-cat').innerHTML=(kind=='in'?INN():kind=='bill'?OUT.filter(o=>['gas','water','light','other'].includes(o[0])):OUT).map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');if(v)$('r-cat').value=v;$('dlab').textContent=kind=='bill'?'Квитанция күні':'Күні'}
+const blank=()=>{edit=null;$('r-sum').value=$('r-note').value='';$('r-date').value=today();$('ftitle').textContent='Жазба қосу';$('r-save').textContent='Есепке жазу';$('r-cancel').hidden=true};
+$('rkind').onclick=e=>{const k=e.target.dataset.kind;if(k){const v=$('r-cat').value;kind=k;cats();if([...$('r-cat').options].some(o=>o.value==v))$('r-cat').value=v}};
+$('r-month').onchange=part;$('r-cancel').onclick=()=>{blank();$('fmsg').textContent=''};
+$('form').onsubmit=async e=>{e.preventDefault();const q={kind,cat:$('r-cat').value,sum:Math.floor(+$('r-sum').value),date:$('r-date').value,note:$('r-note').value.trim()};
+ if(!(q.sum>0)||!/^\d{4}-\d\d-\d\d$/.test(q.date)){$('fmsg').textContent='Сомасы мен күнін толтырыңыз.';return}
+ $('r-save').disabled=true;try{const old=edit&&[...L,...B].find(x=>x.id==edit);q.at=old?old.at:Date.now();if(old?.paid&&kind=='bill')q.paid=old.paid;const c=DB.collection('ledger');await(edit?c.doc(edit):c.doc()).set(q);blank();$('fmsg').textContent='Есепке жазылды.'}catch(x){$('fmsg').textContent='Сақталмады. Интернетті тексеріп, қайта басыңыз.'}$('r-save').disabled=false};
+$('rows').onclick=$('bills').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const q=[...L,...B].find(x=>x.id==(b.dataset.ed||b.dataset.rm||b.dataset.pd));if(!q)return;
+ if(b.dataset.pd){b.disabled=true;const v={kind:'bill',cat:q.cat,sum:q.sum,date:q.date,note:q.note||'',at:q.at};if(!q.paid)v.paid=today();try{await DB.collection('ledger').doc(q.id).set(v)}catch{b.disabled=false;b.textContent='Сақталмады, қайта басыңыз'}return}
+ if(b.dataset.ed){edit=q.id;kind=q.kind;cats(q.cat);$('r-sum').value=q.sum;$('r-date').value=q.date;$('r-note').value=q.note||'';$('ftitle').textContent='Жазбаны түзету';$('r-save').textContent='Өзгерісті сақтау';$('r-cancel').hidden=false;$('fmsg').textContent='';$('form').scrollIntoView();return}
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Растау: өшіру';return}b.disabled=true;try{await DB.collection('ledger').doc(q.id).delete();if(edit==q.id)blank()}catch{b.disabled=false;b.textContent='Өшпеді, қайта басыңыз'}};
+$('duelist').onclick=e=>{const c=e.target.dataset.give;if(!c)return;S.f.type='sadaqa';S.f.goal=c;keep();draw();$('s-sum').scrollIntoView({block:'center'})};
+$('rcopy').onclick=async()=>{const D=dues(),m=$('r-month').value,a=groups('in',m),b=groups('out',m),f=x=>x.map(q=>'• '+q[0]+': '+t(q[1])).join('\n')||'• жоқ',x=S.m.title+'\nЕсеп: '+(m=='all'?'барлық уақыт':mon(m))+'\n\nТүскені: '+t(sumOf(a))+'\n'+f(a)+'\n\nЖұмсалғаны: '+t(sumOf(b))+'\n'+f(b)+'\n\nБүгінгі қалдық: '+$('left').textContent+($('almsleft').hidden?'':'\n'+$('almsleft').textContent)+(D.length?'\n\nТөлейтін квитанциялар:\n'+D.map(q=>'• '+nm(q)+', '+mon(q.date)+': '+t(q.sum)+(q.got?', жиналғаны '+t(q.got):'')).join('\n'):'');
+ try{await navigator.clipboard.writeText(x);$('cpmsg').textContent='Көшірілді. WhatsApp тобына қойып жіберіңіз.'}catch{$('cpmsg').textContent=x}};
+function boot(){const C=window.FIREBASE,no=x=>{$('rmsg').textContent=x};if(!C?.apiKey||!window.firebase)return no(C?.apiKey?'Есепке қосыла алмадық. Интернетті тексеріңіз.':'Есеп жақында ашылады.');
+ firebase.initializeApp(C);DB=firebase.firestore();const A=firebase.auth();$('login').hidden=false;
+ const late=setTimeout(()=>no('Есепке әзірге қосыла алмадық. Интернетті тексеріңіз.'),10000);let ready=false;
+ const empty=()=>{if(ready)no(mine?'Әзірге жазба жоқ. Алғашқы квитанцияны төменде енгізіңіз.':'Есеп әлі енгізілмеген.')};
+ A.onAuthStateChanged(u=>{mine=!!u&&(u.email||'').toLowerCase()==String(window.ADMIN).toLowerCase();$('form').hidden=!mine;$('login').textContent=u?'Шығу':'Есеп жүргізушіге кіру';$('lmsg').textContent=u?(mine?'Есепті енгізе аласыз.':'Бұл аккаунттың есеп енгізуге рұқсаты жоқ.'):'';empty();rep()});
+ $('login').onclick=()=>A.currentUser?A.signOut():A.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>{$('lmsg').textContent='Кіру аяқталмады. Қайта басып көріңіз.'});
+ DB.collection('ledger').orderBy('date','desc').limit(1000).onSnapshot(q=>{clearTimeout(late);ready=true;const ok=x=>/^\d{4}-\d\d-\d\d$/.test(x),all=q.docs.map(x=>({...x.data(),id:x.id})).filter(x=>x.sum>0&&ok(x.date)),by=(a,b)=>b.date.localeCompare(a.date)||b.at-a.at;B=all.filter(x=>x.kind=='bill').sort(by);L=[...all.filter(x=>x.kind!='bill'),...B.filter(x=>ok(x.paid)).map(x=>({...x,kind:'out',date:x.paid,bill:1,note:'квитанция, '+mon(x.date)}))].sort(by);empty();draw();rep()},()=>{clearTimeout(late);no('Есеп ашылмады. Бетті қайта ашып көріңіз.')})}
+cats();blank();boot();
+addEventListener('hashchange',route);fill();draw();route();
+}
+</script></body></html>
